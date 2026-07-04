@@ -13,31 +13,25 @@
     body{ background: var(--bg); color: var(--paper); font-family: 'Inter', sans-serif; overflow-x: hidden; }
 
     .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(20,17,13,0.98); border-bottom: 1px solid rgba(196,168,118,0.22); }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 1rem 5%; }
-    .store-name { font-family: 'Bebas Neue'; font-size: 1.4rem; letter-spacing: 1px; }
-    nav { display: flex; gap: 1rem; }
-    nav a { text-decoration: none; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 1px; color: #9c9284; padding: 0.5rem; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 5%; }
+    .store-name { font-family: 'Bebas Neue'; font-size: 1.6rem; letter-spacing: 1px; }
+    nav { display: flex; gap: 1.5rem; }
+    nav a { text-decoration: none; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px; color: #9c9284; padding: 0.5rem; }
     
-    .mw-full-width-stage { width: 100%; height: 50px; overflow: hidden; position: relative; background: rgba(20,17,13,0.98); }
-    .mw-shoes-container { position: absolute; top: 5px; width: 100px; height: 50px; animation: traverseRightToLeft 8s infinite linear; }
-    @keyframes traverseRightToLeft { 0% { transform: translateX(100vw); } 100% { transform: translateX(-150px); } }
+    .hero{ min-height:30vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding: 4rem 5%; }
     
-    .mw-shoe { position: absolute; width: 50px; }
-    .shoe-back { filter: brightness(0.3); z-index: 1; animation: moonwalkBack 1s infinite linear; }
-    .shoe-front { z-index: 2; filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.5)); animation: moonwalkGlide 1s infinite linear; }
-    @keyframes moonwalkToe { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-15deg); } }
-    @keyframes moonwalkGlide { 0% { transform: translateX(0px); } 50% { transform: translateX(-30px); } 100% { transform: translateX(0px); } }
-
-    .hero{ min-height:30vh; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding: 2rem 5%; }
-    .hero h1 { font-size: 1.8rem; }
+    .brand-logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; width: 100%; max-width: 600px; }
+    .brand-logos img { 
+        width: 70px; height: 60px; object-fit: contain; 
+        animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        transform: scale(0);
+    }
+    @keyframes popIn { to { transform: scale(1); } }
     
-    .brand-logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; width: 100%; max-width: 600px; justify-items: center; }
-    .brand-logos img { width: 60px; height: 50px; object-fit: contain; }
-
     .contact-grid{ display:grid; grid-template-columns: 1fr; gap: 1.5rem; padding: 0 5%; margin-bottom: 2rem; }
     .contact-card{ background:#1c1710; padding:1.5rem; border: 1px solid rgba(196,168,118,0.22); }
-    .map-img { width: 100%; height: 150px; object-fit: cover; margin-top: 1rem; }
-    footer{ text-align:center; padding:2rem; font-size: 0.6rem; }
+    .map-img { width: 100%; height: 150px; object-fit: cover; margin-top: 1rem; border: 1px solid rgba(196,168,118,0.3); }
+    footer{ text-align:center; padding:2rem; font-size: 0.6rem; text-transform: uppercase; }
 </style>
 </head>
 <body>
@@ -51,17 +45,11 @@
                 <a href="#contact">Visit</a>
             </nav>
         </div>
-        <div class="mw-full-width-stage">
-            <div class="mw-shoes-container">
-                <svg class="mw-shoe shoe-back" viewBox="0 0 100 46"><path fill="#ffffff" d="M6,38 L90,36 C96,35.5 97,40 92,42 C84,44.5 20,44.5 10,43 C5,42.2 3,40 6,38 Z"/></svg>
-                <svg class="mw-shoe shoe-front" viewBox="0 0 100 46"><path fill="#ffffff" d="M6,38 L90,36 C96,35.5 97,40 92,42 C84,44.5 20,44.5 10,43 C5,42.2 3,40 6,38 Z"/></svg>
-            </div>
-        </div>
     </header>
 
     <section class="hero" id="home">
         <h1>SATISH SHOES STORE</h1>
-        <p>Premium footwear in Kangra.</p>
+        <p>Premium footwear in Kangra. Authorized retailer for:</p>
         <div class="brand-logos" id="brandGrid"></div>
     </section>
 
@@ -87,8 +75,8 @@
     <script>
         const brands = ["red-chief", "liberty", "campus", "nike", "paragon", "adidas", "relaxo", "air", "jqr", "ortho", "puma", "reebok", "sparx"];
         const grid = document.getElementById('brandGrid');
-        brands.forEach(brand => {
-            grid.innerHTML += `<img src="assets/brands/${brand}.png" alt="${brand}" onerror="this.style.display='none'">`;
+        brands.forEach((brand, index) => {
+            grid.innerHTML += `<img src="assets/brands/${brand}.png" alt="${brand}" style="animation-delay: ${index * 0.05}s" onerror="this.style.display='none'">`;
         });
     </script>
 </body>
