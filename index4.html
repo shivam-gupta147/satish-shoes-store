@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satish Shoes Store | Exclusive Footwear Boutique</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&display=swap');
+    :root{ --bg: #14110d; --paper: #f2e9d8; --brass: #b4884a; --ink: #9c9284; }
+    *{ margin:0; padding:0; box-sizing:border-box; }
+    
+    html { scroll-behavior: smooth; }
+    body{ background: var(--bg); color: var(--paper); font-family: 'Inter', sans-serif; }
+
+    .site-header { position: sticky; top: 0; z-index: 1000; background: rgba(20,17,13,0.98); border-bottom: 1px solid rgba(196,168,118,0.22); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 6%; }
+    .store-name { font-family: 'Bebas Neue'; font-size: 1.8rem; letter-spacing: 2px; }
+    nav { display: flex; gap: 2.5rem; }
+    nav a { text-decoration: none; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: #9c9284; transition: 0.3s; }
+    nav a:hover { color: var(--paper); }
+
+    /* TOE-PIVOT MOONWALK */
+    .mw-full-width-stage { width: 100%; height: 60px; overflow: hidden; position: relative; background: rgba(20,17,13,0.98); }
+    .mw-shoes-container { position: absolute; top: 10px; width: 120px; height: 60px; animation: traverseRightToLeft 12s infinite linear; }
+    @keyframes traverseRightToLeft { 0% { transform: translateX(100vw); } 100% { transform: translateX(-150px); } }
+    
+    .mw-shoe { position: absolute; width: 84px; height: auto; transform-origin: 92% 91%; }
+    
+    .shoe-back { 
+        filter: brightness(0.3); z-index: 1; 
+        animation: moonwalkStep 1.6s infinite linear;
+        animation-delay: -0.8s; 
+    }
+    
+    .shoe-front { 
+        z-index: 2; filter: drop-shadow(0px 3px 2px rgba(0,0,0,0.5)); 
+        animation: moonwalkStep 1.6s infinite linear; 
+    }
+
+    @keyframes moonwalkStep { 
+        0%   { transform: translateX(35px) rotate(0deg); }   
+        40%  { transform: translateX(-35px) rotate(0deg); }  
+        50%  { transform: translateX(-35px) rotate(30deg); } 
+        90%  { transform: translateX(35px) rotate(30deg); }  
+        100% { transform: translateX(35px) rotate(0deg); }   
+    }
+
+    /* Page Content */
+    .hero { 
+        min-height: 50vh; 
+        position: relative; 
+        overflow: hidden; 
+        display: flex; 
+        flex-direction: column; 
+        justify-content: center; 
+        align-items: center; 
+        text-align: center; 
+        padding: 4rem 6%; 
+    }
+
+    .hero-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain; /* <-- CHANGED FROM COVER TO CONTAIN */
+        z-index: 0;
+        opacity: 0.5; 
+        pointer-events: none; 
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1; 
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+
+    .brand-logos { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 3rem; margin-top: 3rem; width: 100%; max-width: 900px; justify-items: center; align-items: center; }
+    .brand-logos img { 
+        width: 100px; height: 80px; object-fit: contain; cursor: pointer;
+        opacity: 0; animation: fadeIn 0.8s forwards; transition: transform 0.3s ease; 
+    }
+    .brand-logos img:hover { transform: scale(1.2); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    .contact-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:2rem; max-width:1180px; margin: 4rem auto; padding: 0 6%; }
+    .contact-card{ background:#1c1710; padding:2rem; border: 1px solid rgba(196,168,118,0.22); }
+    .map-container { display: block; margin-top: 1rem; cursor: pointer; transition: opacity 0.3s; }
+    .map-container:hover { opacity: 0.8; }
+    .map-img { width: 100%; height: 200px; object-fit: cover; border: 1px solid rgba(196,168,118,0.3); }
+    footer{ text-align:center; padding:3rem; border-top: 1px solid rgba(196,168,118,0.22); font-size: 0.7rem; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="top-bar">
+            <div class="store-name">SATISH SHOES STORE</div>
+            <nav>
+                <a href="#">Home</a>
+                <a href="#home">Collections</a>
+                <a href="#contact">Visit</a>
+            </nav>
+        </div>
+        <div class="mw-full-width-stage">
+            <div class="mw-shoes-container">
+                <svg class="mw-shoe shoe-back" viewBox="0 0 100 46"><path fill="#ffffff" d="M6,38 L90,36 C96,35.5 97,40 92,42 C84,44.5 20,44.5 10,43 C5,42.2 3,40 6,38 Z"/><path fill="#ffffff" d="M8,34 C6,22 16,10 30,8 C36,7 40,9 41,13 C42,17 46,16 52,15 C64,13 78,17 86,26 C89,29.5 89,33 85,34.5 C68,37 24,37 8,34 Z"/><path fill="#ffffff" d="M9,22 C8,17 11,12 16,10 C13,15 12,19 13,24 C11,24 9.5,23.5 9,22 Z"/><path stroke="#1c1710" stroke-width="1.8" d="M46,15 L55,23 M52,13 L61,21 M58,12 L67,19"/></svg>
+                <svg class="mw-shoe shoe-front" viewBox="0 0 100 46"><path fill="#ffffff" d="M6,38 L90,36 C96,35.5 97,40 92,42 C84,44.5 20,44.5 10,43 C5,42.2 3,40 6,38 Z"/><path fill="#ffffff" d="M8,34 C6,22 16,10 30,8 C36,7 40,9 41,13 C42,17 46,16 52,15 C64,13 78,17 86,26 C89,29.5 89,33 85,34.5 C68,37 24,37 8,34 Z"/><path fill="#ffffff" d="M9,22 C8,17 11,12 16,10 C13,15 12,19 13,24 C11,24 9.5,23.5 9,22 Z"/><path stroke="#1c1710" stroke-width="1.8" d="M46,15 L55,23 M52,13 L61,21 M58,12 L67,19"/></svg>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <video class="hero-video" autoplay loop muted playsinline>
+            <source src="assets/videos/background.mp4" type="video/mp4">
+        </video>
+        
+        <div class="hero-content">
+            <h1>SATISH SHOES STORE</h1>
+            <p>Premium footwear in Kangra. Authorized retailer for:</p>
+            <div class="brand-logos" id="brandGrid"></div>
+        </div>
+    </section>
+
+    <section class="contact-grid" id="contact">
+        <div class="contact-card">
+            <h3>Location</h3>
+            <p><strong>Near Police Station</strong>, Main Market, opposite Kangra, Haripur, New Kangra, Himachal Pradesh 176001</p>
+            <a href="https://www.google.com/maps/place/Satish+Shoes+Store/data=!4m2!3m1!1s0x0:0x57563eec62498d5f?sa=X&ved=1t:2428&ictx=111" target="_blank" class="map-container">
+                <img src="assets/maps/map-screenshot.png" alt="Map Location" class="map-img">
+            </a>
+        </div>
+        <div class="contact-card">
+            <h3>Contact & Hours</h3>
+            <p><strong>Phone:</strong> +91 82192 56740</p>
+            <p style="margin-top:1rem;"><strong>Mon-Sat:</strong> 10 AM – 8 PM</p>
+            <p><strong>Sunday:</strong> Closed</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Satish Shoes Store · Kangra, Himachal Pradesh</p>
+    </footer>
+
+    <script>
+        const brands = ["red-chief", "liberty", "campus", "nike", "paragon", "adidas", "relaxo", "air", "jqr", "ortho", "puma", "reebok", "sparx"];
+        const grid = document.getElementById('brandGrid');
+        
+        brands.forEach((brand, index) => {
+            grid.innerHTML += `<img src="assets/brands/${brand}.png" alt="${brand}" style="animation-delay: ${index * 0.1}s" onerror="this.style.display='none'">`;
+        });
+    </script>
+</body>
+</html>
